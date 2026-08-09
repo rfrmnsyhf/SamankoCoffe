@@ -43,7 +43,7 @@ const jsonLd = {
   telephone: "+62 812-XXXX-XXXX",
   priceRange: "$$",
   servesCuisine: ["Coffee", "Pastries", "Comfort Food"],
-  sameAs: ["https://instagram.com/samankocoffee"],
+  sameAs: ["https://instagram.com/samanko.roasters"],
 };
 
 export const metadata: Metadata = {

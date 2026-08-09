@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { experience } from "@/data/translations";
 import { FadeLeft } from "@/components/animations/FadeLeft";
@@ -48,11 +49,13 @@ export default function Experience() {
                     </FadeUp>
                     <FadeImg>
                       <div className="aspect-[4/3] overflow-hidden rounded-sm">
-                        <img
+                        <Image
                           src={item.image}
                           alt={t(item.title)}
+                          width={800}
+                          height={600}
+                          sizes="(max-width: 1024px) 100vw, 50vw"
                           className="h-full w-full object-cover"
-                          loading="lazy"
                         />
                       </div>
                     </FadeImg>
@@ -61,11 +64,13 @@ export default function Experience() {
                   <>
                     <FadeImg>
                       <div className="aspect-[4/3] overflow-hidden rounded-sm">
-                        <img
+                        <Image
                           src={item.image}
                           alt={t(item.title)}
+                          width={800}
+                          height={600}
+                          sizes="(max-width: 1024px) 100vw, 50vw"
                           className="h-full w-full object-cover"
-                          loading="lazy"
                         />
                       </div>
                     </FadeImg>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { story } from "@/data/translations";
 import { FadeUp } from "@/components/animations/FadeUp";
+import roastedImg from "@/assets/img/roasted.jpg";
 
 export default function Story() {
   const { t } = useLanguage();
@@ -14,7 +15,7 @@ export default function Story() {
         <FadeUp>
           <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
             <Image
-              src="https://placehold.co/800x1000/F7F3EE/8B5E3C?text=Coffee+Roasting"
+              src={roastedImg}
               alt="Coffee roasting process"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"

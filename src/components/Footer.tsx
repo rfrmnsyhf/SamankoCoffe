@@ -44,7 +44,7 @@ export default function Footer() {
             </h4>
             <div className="flex gap-4">
               <a
-                href="https://instagram.com/samankocoffee"
+                href="https://instagram.com/samanko.roasters"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/20 text-cream/60 transition-all hover:border-cream hover:text-cream"
@@ -53,7 +53,7 @@ export default function Footer() {
                 <FiInstagram className="h-4 w-4" />
               </a>
               <a
-                href={`https://wa.me/${location.whatsapp}`}
+                href={`https://wa.me/${location.branches[0].whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/20 text-cream/60 transition-all hover:border-cream hover:text-cream"
@@ -62,7 +62,7 @@ export default function Footer() {
                 <FiMessageCircle className="h-4 w-4" />
               </a>
               <a
-                href={location.mapsLink}
+                href={location.branches[0].mapsLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/20 text-cream/60 transition-all hover:border-cream hover:text-cream"

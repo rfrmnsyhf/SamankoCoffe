@@ -33,6 +33,7 @@ export default function FreshPastry({ section }: { section: MenuSection }) {
                     width={600}
                     height={450}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    unoptimized={typeof item.image === "string"}
                     className="h-full w-full object-cover transition-all duration-500 group-hover:scale-[1.02] group-hover:brightness-105"
                   />
                 </div>

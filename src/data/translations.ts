@@ -3,7 +3,7 @@ export type T = { id: string; en: string };
 export type MenuItem = {
   name: T;
   desc: T;
-  image: string;
+  image: string | StaticImageData;
   featured?: boolean;
   badge?: T;
 };
@@ -13,6 +13,19 @@ export type MenuSection = {
   label: T;
   headline: T;
   items: MenuItem[];
+};
+
+export type Branch = {
+  id: string;
+  name: T;
+  subtitle: T;
+  branchLabel: T;
+  address: T;
+  hours: T;
+  whatsapp: string;
+  mapsEmbed: string;
+  mapsLink: string;
+  featured?: boolean;
 };
 
 export const hero = {
@@ -53,7 +66,7 @@ export const philosophy = {
         id: "Pemilihan biji kopi berkualitas menjadi langkah pertama dalam setiap cangkir yang kami sajikan.",
         en: "Selecting quality coffee beans is the first step in every cup we serve.",
       } as T,
-      image: "https://placehold.co/600x600/F7F3EE/8B5E3C?text=Green+Beans",
+      image: beanselectionImg,
     },
     {
       title: { id: "Roasting", en: "Roasting" } as T,
@@ -61,7 +74,7 @@ export const philosophy = {
         id: "Profil roasting dikembangkan untuk menjaga karakter alami setiap origin.",
         en: "Roasting profiles are developed to preserve the natural character of each origin.",
       } as T,
-      image: "https://placehold.co/600x600/F7F3EE/8B5E3C?text=Roasting",
+      image: roastedImg,
     },
     {
       title: { id: "Penyeduhan", en: "Brewing" } as T,
@@ -69,7 +82,7 @@ export const philosophy = {
         id: "Menggunakan metode penyeduhan yang konsisten untuk menghasilkan rasa terbaik.",
         en: "Using consistent brewing methods to bring out the best flavor.",
       } as T,
-      image: "https://placehold.co/600x600/F7F3EE/8B5E3C?text=Espresso",
+      image: penyeduhanImg,
     },
     {
       title: { id: "Pengalaman", en: "Experience" } as T,
@@ -77,7 +90,7 @@ export const philosophy = {
         id: "Karena menikmati kopi bukan hanya soal rasa, tetapi juga suasana.",
         en: "Because enjoying coffee is not just about taste, but also the atmosphere.",
       } as T,
-      image: "https://placehold.co/600x600/F7F3EE/8B5E3C?text=Experience",
+      image: pengalamanImg,
     },
   ],
 };
@@ -97,7 +110,7 @@ export const menuSections: MenuSection[] = [
           id: "Double espresso dengan susu segar dan sentuhan manis yang seimbang, menjadi favorit pelanggan.",
           en: "Double espresso with fresh milk and a balanced sweet touch, a customer favorite.",
         } as T,
-        image: "https://placehold.co/800x1000/1F1B18/C8A97E?text=Spanish+Latte",
+        image: spanishlatteImg,
         featured: true,
         badge: { id: "Favorit Kami", en: "House Favorite" } as T,
       },
@@ -107,7 +120,7 @@ export const menuSections: MenuSection[] = [
           id: "Kopi hitam tradisional dengan rasa bold dan smooth, diseduh perlahan.",
           en: "Traditional black coffee with a bold, smooth taste, slowly dripped.",
         } as T,
-        image: "https://placehold.co/600x600/1F1B18/C8A97E?text=Vietnam+Drip",
+        image: vietnamdripImg,
       },
       {
         name: { id: "Garut Coffee", en: "Garut Coffee" } as T,
@@ -115,7 +128,7 @@ export const menuSections: MenuSection[] = [
           id: "Kopi lokal premium dari dataran tinggi Garut dengan karakter fruity.",
           en: "Premium local coffee from the Garut highlands with fruity character.",
         } as T,
-        image: "https://placehold.co/600x600/1F1B18/C8A97E?text=Garut+Coffee",
+        image: kopigarutImg,
       },
       {
         name: { id: "Americano", en: "Americano" } as T,
@@ -123,7 +136,7 @@ export const menuSections: MenuSection[] = [
           id: "Espresso ringan dengan air panas, menonjolkan karakter origin yang jernih.",
           en: "Light espresso with hot water, highlighting clean origin character.",
         } as T,
-        image: "https://placehold.co/600x600/1F1B18/C8A97E?text=Americano",
+        image: americanoImg,
       },
     ],
   },
@@ -166,7 +179,7 @@ export const menuSections: MenuSection[] = [
           id: "Croissant segar dengan citrus lemon yang menyegarkan di setiap lapisan.",
           en: "Fresh croissant with refreshing lemon citrus in every layer.",
         } as T,
-        image: "https://placehold.co/600x600/F7F3EE/8B5E3C?text=Lemon+Croissant",
+        image: lemonCroissantImg,
       },
       {
         name: { id: "Cheese Croissant", en: "Cheese Croissant" } as T,
@@ -200,7 +213,7 @@ export const menuSections: MenuSection[] = [
           id: "Beef patty juicy dengan roti brioche lembut, disajikan dengan saus khas Samanko.",
           en: "Juicy beef patty with soft brioche bun, served with Samanko's signature sauce.",
         } as T,
-        image: "https://placehold.co/800x600/1F1B18/C8A97E?text=Burger",
+        image: burgerImg,
         featured: true,
         badge: { id: "Chef's Pick", en: "Chef's Pick" } as T,
       },
@@ -218,7 +231,7 @@ export const menuSections: MenuSection[] = [
           id: "Salad segar dengan dressing Caesar homemade dan parutan keju.",
           en: "Fresh salad with homemade Caesar dressing and grated cheese.",
         } as T,
-        image: "https://placehold.co/600x600/1F1B18/C8A97E?text=Caesar+Salad",
+        image: caesarSaladImg,
       },
       {
         name: { id: "Burnt Cheesecake", en: "Burnt Cheesecake" } as T,
@@ -226,7 +239,7 @@ export const menuSections: MenuSection[] = [
           id: "Cheesecake dengan tekstur lembut dan rasa karamel yang kaya dari proses pembakaran.",
           en: "Cheesecake with a soft texture and rich caramel flavor from the burning process.",
         } as T,
-        image: "https://placehold.co/600x600/1F1B18/C8A97E?text=Burnt+Cheesecake",
+        image: cheesecakeSunlightImg,
       },
     ],
   },
@@ -245,7 +258,7 @@ export const experience = {
         id: "Wi-Fi stabil, meja nyaman, dan suasana tenang menjadikan Samanko tempat ideal untuk menyelesaikan pekerjaan atau sekadar menikmati waktu sendiri.",
         en: "Stable Wi-Fi, comfortable desks, and a calm atmosphere make Samanko the ideal place to get work done or simply enjoy some alone time.",
       } as T,
-      image: "https://placehold.co/800x600/F7F3EE/8B5E3C?text=Work+Comfortably",
+      image: workComfortablyImg,
     },
     {
       title: { id: "Berkumpul & Berbincang", en: "Meet & Gather" } as T,
@@ -253,7 +266,7 @@ export const experience = {
         id: "Dirancang sebagai ruang untuk berbagi cerita, berdiskusi, atau menikmati sore bersama teman dan keluarga.",
         en: "Designed as a space to share stories, discuss, or enjoy the afternoon with friends and family.",
       } as T,
-      image: "https://placehold.co/800x600/F7F3EE/8B5E3C?text=Meet+and+Gather",
+      image: meetngatherImg,
     },
     {
       title: { id: "Ritual Harian", en: "Daily Ritual" } as T,
@@ -261,7 +274,7 @@ export const experience = {
         id: "Baik pagi yang sibuk maupun sore yang santai, secangkir kopi selalu menemukan waktunya di Samanko.",
         en: "Whether a busy morning or a relaxed afternoon, a cup of coffee always finds its moment at Samanko.",
       } as T,
-      image: "https://placehold.co/800x600/F7F3EE/8B5E3C?text=Daily+Ritual",
+      image: dailyritualImg,
     },
   ],
 };
@@ -270,14 +283,14 @@ export const gallery = {
   label: { id: "Galeri", en: "Gallery" } as T,
   headline: { id: "Momen di Samanko", en: "Moments at Samanko" } as T,
   images: [
-    { src: "https://placehold.co/600x800/F7F3EE/8B5E3C?text=Croissant", alt: "Croissant" },
-    { src: "https://placehold.co/600x500/F7F3EE/8B5E3C?text=Interior", alt: "Interior" },
-    { src: "https://placehold.co/600x600/F7F3EE/8B5E3C?text=Latte+Art", alt: "Latte Art" },
-    { src: "https://placehold.co/600x700/F7F3EE/8B5E3C?text=Friends", alt: "Friends" },
-    { src: "https://placehold.co/600x550/F7F3EE/8B5E3C?text=Burger", alt: "Burger" },
-    { src: "https://placehold.co/600x650/F7F3EE/8B5E3C?text=Roasting", alt: "Roasting" },
-    { src: "https://placehold.co/600x900/F7F3EE/8B5E3C?text=Coffee+Pour", alt: "Coffee Pour" },
-    { src: "https://placehold.co/600x450/F7F3EE/8B5E3C?text=Interior+2", alt: "Interior" },
+    { src: chocoCrunchyCroissantImg, alt: "Choco Crunchy Croissant" },
+    { src: feedigInterior, alt: "Interior" },
+    { src: feedigLatteArt, alt: "Latte Art" },
+    { src: meetngatherImg, alt: "Meet & Gather" },
+    { src: feedigBurger, alt: "Burger" },
+    { src: roastedImg, alt: "Roasting" },
+    { src: penyeduhanImg, alt: "Brewing" },
+    { src: feedigAtmosphere, alt: "Atmosphere" },
   ],
 };
 
@@ -290,38 +303,81 @@ export const testimonials = {
   items: [
     {
       text: {
-        id: "Hidden gem di Tanjungpinang. Kopinya premium dan croissant-nya wajib dicoba.",
-        en: "A hidden gem in Tanjungpinang. The coffee is premium and the croissant is a must-try.",
+        id: "Hidden gem. Kopinya premium quality — taste-nya clean, bold, dan well-balanced. Croffle brown sugar mereka. Teksturnya crispy di luar, buttery di dalam, dengan caramelized brown sugar yang melt perfectly. Literally to die for.",
+        en: "Hidden gem. Kopinya premium quality — taste-nya clean, bold, dan well-balanced. Croffle brown sugar mereka. Teksturnya crispy di luar, buttery di dalam, dengan caramelized brown sugar yang melt perfectly. Literally to die for.",
       } as T,
-      name: "Andi S.",
+      name: "Rima Cempaka",
+      rating: 5,
     },
     {
       text: {
-        id: "Suasananya nyaman buat kerja maupun ngobrol. Wifi kenceng!",
-        en: "The atmosphere is comfortable for both working and chatting. Fast Wi-Fi!",
+        id: "A one-of-a-kind coffee spot in town! The staff are as warm as the coffee, and the menu's got options for every craving. Every time I'm here, I have to get the burger — officially approved by someone who takes their burgers seriously (yes, even by U.S. standards).",
+        en: "A one-of-a-kind coffee spot in town! The staff are as warm as the coffee, and the menu's got options for every craving. Every time I'm here, I have to get the burger — officially approved by someone who takes their burgers seriously (yes, even by U.S. standards).",
       } as T,
-      name: "Rina M.",
+      name: "Hendry Sianipar",
+      rating: 4,
     },
     {
       text: {
-        id: "Burger terbaik yang pernah saya makan di coffee shop. Serius.",
-        en: "The best burger I've ever had at a coffee shop. Seriously.",
+        id: "Best cafe in town. Paling favorit Spanish Latte, Chicken Popcorn & Burnt Cheesecake. Family friendly. Harga juga sepadan sama kualitas & rasanya.",
+        en: "Best cafe in town. Paling favorit Spanish Latte, Chicken Popcorn & Burnt Cheesecake. Family friendly. Harga juga sepadan sama kualitas & rasanya.",
       } as T,
-      name: "David K.",
+      name: "Sofy Herawati",
+      rating: 5,
+    },
+    {
+      text: {
+        id: "A best place to hang out with friends, good ambience to bring your laptop and do some jobs there. Nice place, good music, good food and drink. Especially I love Spanish Latte and Caesar Salad from Samanko.",
+        en: "A best place to hang out with friends, good ambience to bring your laptop and do some jobs there. Nice place, good music, good food and drink. Especially I love Spanish Latte and Caesar Salad from Samanko.",
+      } as T,
+      name: "Lusi Phua",
+      rating: 5,
+    },
+    {
+      text: {
+        id: "From the first time until this day, this is my favorite place to enjoy the coffee. Tempatnya bagus, aesthetic. Makanannya enak-enak lagi, tiap kesana pengen aja nyobain semua menu. Menu favorit: Choco Crunchy Croissant, Mozzarella Toast, Potatoes Wedges.",
+        en: "From the first time until this day, this is my favorite place to enjoy the coffee. Tempatnya bagus, aesthetic. Makanannya enak-enak lagi, tiap kesana pengen aja nyobain semua menu. Menu favorit: Choco Crunchy Croissant, Mozzarella Toast, Potatoes Wedges.",
+      } as T,
+      name: "Puro Sari",
+      rating: 5,
     },
   ],
 };
 
+import type { StaticImageData } from "next/image";
+import feedigCoffee from "@/assets/img/feedigcoffee.jpg";
+import feedigLatteArt from "@/assets/img/feediglatteart.jpg";
+import feedigPastry from "@/assets/img/feedigpastry.jpg";
+import feedigInterior from "@/assets/img/feediginterior.jpg";
+import feedigBurger from "@/assets/img/feedigburger.jpg";
+import feedigAtmosphere from "@/assets/img/feedigatmosphere.jpg";
+import roastedImg from "@/assets/img/roasted.jpg";
+import workComfortablyImg from "@/assets/img/WorkComfortbly.jpg";
+import americanoImg from "@/assets/img/americano.jpg";
+import kopigarutImg from "@/assets/img/kopigarut.jpg";
+import penyeduhanImg from "@/assets/img/penyeduhan.jpg";
+import pengalamanImg from "@/assets/img/pengalaman.jpg";
+import spanishlatteImg from "@/assets/img/spanishlatte.jpg";
+import vietnamdripImg from "@/assets/img/VietnamDrip.jpg";
+import burgerImg from "@/assets/img/burger.jpg";
+import beanselectionImg from "@/assets/img/beanselection.jpg";
+import meetngatherImg from "@/assets/img/meetngather.jpg";
+import dailyritualImg from "@/assets/img/dailyritual.jpg";
+import lemonCroissantImg from "@/assets/img/Lemon Croissant.jpg";
+import caesarSaladImg from "@/assets/img/Caesar Salad.jpg";
+import cheesecakeSunlightImg from "@/assets/img/Cheesecake & sunlight.jpg";
+import chocoCrunchyCroissantImg from "@/assets/img/Choco Crunchy Croissant.jpg";
+
 export const instagram = {
   label: { id: "Ikuti Kami", en: "Follow Us" } as T,
-  handle: "@samankocoffee",
+  handle: "@samanko.roasters",
   images: [
-    { src: "https://placehold.co/400x400/F7F3EE/8B5E3C?text=1", alt: "Coffee" },
-    { src: "https://placehold.co/400x400/F7F3EE/8B5E3C?text=2", alt: "Latte Art" },
-    { src: "https://placehold.co/400x400/F7F3EE/8B5E3C?text=3", alt: "Pastry" },
-    { src: "https://placehold.co/400x400/F7F3EE/8B5E3C?text=4", alt: "Interior" },
-    { src: "https://placehold.co/400x400/F7F3EE/8B5E3C?text=5", alt: "Burger" },
-    { src: "https://placehold.co/400x400/F7F3EE/8B5E3C?text=6", alt: "Atmosphere" },
+    { src: feedigCoffee, alt: "Coffee", category: "Coffee", url: "https://www.instagram.com/p/DJEDzfsTJZE/" },
+    { src: feedigLatteArt, alt: "Latte Art", category: "Latte Art", url: "https://www.instagram.com/p/DMMexv2TYu5/" },
+    { src: feedigPastry, alt: "Pastry", category: "Pastry", url: "https://www.instagram.com/p/DY3N49Dpw-V/" },
+    { src: feedigInterior, alt: "Interior", category: "Interior", url: "https://www.instagram.com/p/DW8NTzblDL9/" },
+    { src: feedigBurger, alt: "Burger", category: "Food", url: "https://www.instagram.com/p/DKbgz0vTncv/" },
+    { src: feedigAtmosphere, alt: "Atmosphere", category: "Atmosphere", url: "https://www.instagram.com/p/Cjotf7JPItq/" },
   ],
 };
 
@@ -331,23 +387,46 @@ export const location = {
     id: "Datang dan Nikmati",
     en: "Come and Experience",
   } as T,
-  addressLabel: { id: "Alamat", en: "Address" } as T,
-  hoursLabel: { id: "Jam Buka", en: "Hours" } as T,
-  phoneLabel: { id: "Telepon", en: "Phone" } as T,
-  address: {
-    id: "Jl. Wiratno, Tanjung Pinang Kota, Tanjung Pinang, Kepulauan Riau",
-    en: "Jl. Wiratno, Tanjung Pinang Kota, Tanjung Pinang, Riau Islands",
-  } as T,
-  hours: {
-    id: "Setiap Hari: 08.00 \u2013 22.00 WIB",
-    en: "Every Day: 08:00 \u2013 10:00 PM WIB",
-  } as T,
-  phone: "+62 812-XXXX-XXXX",
-  whatsapp: "62812XXXXXXX",
-  mapsUrl:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.123456789!2d104.1234567!3d1.1234567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMcKwMDcnMjEuNiJTIDEwNMKwMDcnMjEuNiJF!5e0!3m2!1sid!2sid!4v1234567890",
-  mapsLink: "https://maps.google.com/?q=Samanko+Coffee+Tanjungpinang",
   cta: { id: "Reservasi via WhatsApp", en: "Reserve via WhatsApp" } as T,
+  branches: [
+    {
+      id: "batu-8",
+      name: { id: "Samanko Coffee Roasters", en: "Samanko Coffee Roasters" } as T,
+      subtitle: { id: "Batu 8", en: "Batu 8" } as T,
+      branchLabel: { id: "Cabang Utama", en: "Main Branch" } as T,
+      address: {
+        id: "Jl. Wiratno, Tanjung Pinang Kota, Tanjung Pinang, Kepulauan Riau",
+        en: "Jl. Wiratno, Tanjung Pinang Kota, Tanjung Pinang, Riau Islands",
+      } as T,
+      hours: {
+        id: "Setiap Hari: 08.00 \u2013 22.00 WIB",
+        en: "Every Day: 08:00 \u2013 10:00 PM WIB",
+      } as T,
+      whatsapp: "62812XXXXXXX",
+      mapsEmbed:
+        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.123456789!2d104.4930505!3d0.9104071!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31d96df78e6c837d%3A0xb11b500e77e66827!2sSamanko%20Coffee%20Roasters!5e0!3m2!1sid!2sid",
+      mapsLink: "https://maps.app.goo.gl/WFNepRTWmdB6eBRJ9",
+      featured: true,
+    },
+    {
+      id: "batu-2",
+      name: { id: "Samanko Coffee Roasters 2", en: "Samanko Coffee Roasters 2" } as T,
+      subtitle: { id: "Batu 2", en: "Batu 2" } as T,
+      branchLabel: { id: "Cabang Kedua", en: "Second Branch" } as T,
+      address: {
+        id: "Alamat akan diperbarui.",
+        en: "Address to be updated.",
+      } as T,
+      hours: {
+        id: "Setiap Hari: 08.00 \u2013 22.00 WIB",
+        en: "Every Day: 08:00 \u2013 10:00 PM WIB",
+      } as T,
+      whatsapp: "62812XXXXXXX",
+      mapsEmbed:
+        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.123456789!2d104.4416011!3d0.9302494!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31d9732a5b212a7f%3A0xd2c3daaa51f7146e!2sSamanko%20Coffee%20Roasters%202!5e0!3m2!1sid!2sid",
+      mapsLink: "https://maps.app.goo.gl/U57b4zXN2r6LKQrf6",
+    },
+  ] as Branch[],
 };
 
 export const footer = {

@@ -37,6 +37,7 @@ export default function ComfortFood({ section }: { section: MenuSection }) {
                   width={800}
                   height={500}
                   sizes="(max-width: 1024px) 100vw, 66vw"
+                  unoptimized={typeof hero.image === "string"}
                   className="h-full w-full object-cover transition-all duration-500 group-hover:scale-[1.02] group-hover:brightness-105"
                 />
               </div>
@@ -69,6 +70,7 @@ export default function ComfortFood({ section }: { section: MenuSection }) {
                     width={600}
                     height={450}
                     sizes="(max-width: 1024px) 50vw, 33vw"
+                    unoptimized={typeof item.image === "string"}
                     className="h-full w-full object-cover transition-all duration-500 group-hover:scale-[1.02] group-hover:brightness-105"
                   />
                 </div>
@@ -91,6 +93,7 @@ export default function ComfortFood({ section }: { section: MenuSection }) {
                     width={600}
                     height={450}
                     sizes="(max-width: 1024px) 100vw, 50vw"
+                    unoptimized={typeof others[2].image === "string"}
                     className="h-full w-full object-cover transition-all duration-500 group-hover:scale-[1.02] group-hover:brightness-105"
                   />
                 </div>

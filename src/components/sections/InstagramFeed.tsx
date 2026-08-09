@@ -17,7 +17,7 @@ export default function InstagramFeed() {
             {t(instagram.label)}
           </span>
           <a
-            href="https://instagram.com/samankocoffee"
+            href="https://instagram.com/samanko.roasters"
             target="_blank"
             rel="noopener noreferrer"
             className="font-[family-name:var(--font-heading)] text-2xl font-semibold tracking-tight text-text-main transition-colors hover:text-espresso md:text-3xl"
@@ -30,9 +30,10 @@ export default function InstagramFeed() {
           {instagram.images.map((img, i) => (
             <FadeUp key={i} delay={i * 0.05}>
               <a
-                href="https://instagram.com/samankocoffee"
+                href={img.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Open Instagram post: ${img.alt}`}
                 className="group relative block aspect-square overflow-hidden rounded-3xl"
               >
                 <Image
@@ -47,7 +48,10 @@ export default function InstagramFeed() {
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   <FiInstagram className="h-6 w-6 text-cream" />
                   <span className="font-[family-name:var(--font-manrope)] text-[10px] font-semibold uppercase tracking-wider text-cream">
-                    View on Instagram
+                    {img.category}
+                  </span>
+                  <span className="font-[family-name:var(--font-manrope)] text-[9px] text-cream/70">
+                    View on Instagram &rarr;
                   </span>
                 </div>
               </a>

@@ -37,7 +37,7 @@ export default function Testimonials() {
             <FadeUp key={i} delay={i * 0.1}>
               <div className="flex h-full flex-col gap-5 rounded-sm border border-cream/10 p-8">
                 <div className="flex gap-1">
-                  {[...Array(5)].map((_, j) => (
+                  {[...Array(item.rating)].map((_, j) => (
                     <StarIcon key={j} />
                   ))}
                 </div>
