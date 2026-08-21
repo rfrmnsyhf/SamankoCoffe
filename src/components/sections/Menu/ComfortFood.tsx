@@ -78,6 +78,9 @@ export default function ComfortFood({ section }: { section: MenuSection }) {
                   <h4 className="font-[family-name:var(--font-heading)] text-lg font-semibold tracking-tight text-text-main">
                     {t(item.name)}
                   </h4>
+                  <p className="max-w-sm text-sm leading-relaxed text-text-main/60">
+                    {t(item.desc)}
+                  </p>
                 </div>
               </div>
             ))}
@@ -101,6 +104,9 @@ export default function ComfortFood({ section }: { section: MenuSection }) {
                   <h4 className="font-[family-name:var(--font-heading)] text-lg font-semibold tracking-tight text-text-main">
                     {t(others[2].name)}
                   </h4>
+                  <p className="max-w-sm text-sm leading-relaxed text-text-main/60">
+                    {t(others[2].desc)}
+                  </p>
                 </div>
               </div>
             </FadeUp>
