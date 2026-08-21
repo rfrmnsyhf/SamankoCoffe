@@ -154,7 +154,7 @@ export const menuSections: MenuSection[] = [
           id: "Croffle renyah dengan lapisan brown sugar caramelized yang hangat di setiap gigitan.",
           en: "Crispy croffle with caramelized brown sugar layers, warm in every bite.",
         } as T,
-        image: "https://placehold.co/800x600/F7F3EE/8B5E3C?text=Croffle",
+        image: brownSugarCroffleImg,
         badge: { id: "Best Seller", en: "Best Seller" } as T,
       },
       {
@@ -163,7 +163,7 @@ export const menuSections: MenuSection[] = [
           id: "Croissant klasik dengan isian almond cream yang lembut dan taburan almond slice.",
           en: "Classic croissant with soft almond cream filling and almond slice topping.",
         } as T,
-        image: "https://placehold.co/600x600/F7F3EE/8B5E3C?text=Almond+Croissant",
+        image: almondCroissantImg,
       },
       {
         name: { id: "Earl Grey Croissant", en: "Earl Grey Croissant" } as T,
@@ -171,7 +171,7 @@ export const menuSections: MenuSection[] = [
           id: "Fusion unik teh Earl Grey dan croissant yang aromatik.",
           en: "A unique aromatic fusion of Earl Grey tea and croissant.",
         } as T,
-        image: "https://placehold.co/600x600/F7F3EE/8B5E3C?text=Earl+Grey+Croissant",
+        image: earlGreyCroissantImg,
       },
       {
         name: { id: "Lemon Croissant", en: "Lemon Croissant" } as T,
@@ -187,7 +187,7 @@ export const menuSections: MenuSection[] = [
           id: "Croissant gurih dengan lapisan keju yang meleleh di dalam.",
           en: "Savory croissant with melting cheese layers inside.",
         } as T,
-        image: "https://placehold.co/600x600/F7F3EE/8B5E3C?text=Cheese+Croissant",
+        image: cheeseCroissantImg,
       },
       {
         name: { id: "Butter Croissant", en: "Butter Croissant" } as T,
@@ -195,7 +195,7 @@ export const menuSections: MenuSection[] = [
           id: "Croissant klasik dengan mentega premium, renyah di luar dan lembut di dalam.",
           en: "Classic croissant with premium butter, crispy outside and soft inside.",
         } as T,
-        image: "https://placehold.co/600x600/F7F3EE/8B5E3C?text=Butter+Croissant",
+        image: butterCroissantImg,
       },
     ],
   },
@@ -218,26 +218,26 @@ export const menuSections: MenuSection[] = [
         badge: { id: "Chef's Pick", en: "Chef's Pick" } as T,
       },
       {
-        name: { id: "Chicken Popcorn", en: "Chicken Popcorn" } as T,
+        name: { id: "Pistachio Chocolate Dubai Croissant", en: "Pistachio Chocolate Dubai Croissant" } as T,
         desc: {
-          id: "Popcorn chicken renyah dengan bumbu yang pas, cocok untuk sharing.",
-          en: "Crispy popcorn chicken with the perfect seasoning, perfect for sharing.",
+          id: "Croissant renyah dengan filling pistachio dan cokelat premium, terinspirasi dari Dubai patisserie.",
+          en: "Crispy croissant with pistachio and premium chocolate filling, inspired by Dubai patisserie.",
         } as T,
-        image: "https://placehold.co/600x600/1F1B18/C8A97E?text=Chicken+Popcorn",
+        image: pistachioDubaiCroissantImg,
       },
       {
         name: { id: "Caesar Salad", en: "Caesar Salad" } as T,
         desc: {
-          id: "Salad segar dengan dressing Caesar homemade dan parutan keju.",
-          en: "Fresh salad with homemade Caesar dressing and grated cheese.",
+          id: "Salad segar dari selada Romaine, dressing Caesar homemade, parmesan, dan crouton renyah.",
+          en: "Fresh Romaine salad with homemade Caesar dressing, parmesan, and crispy croutons.",
         } as T,
         image: caesarSaladImg,
       },
       {
         name: { id: "Burnt Cheesecake", en: "Burnt Cheesecake" } as T,
         desc: {
-          id: "Cheesecake dengan tekstur lembut dan rasa karamel yang kaya dari proses pembakaran.",
-          en: "Cheesecake with a soft texture and rich caramel flavor from the burning process.",
+          id: "Cheesecake khas Taiwan dengan lapisan luar kecoklatan, isi krim keju lembut di dalam.",
+          en: "Taiwanese-style burnt cheesecake with caramelized crust and creamy cheese filling.",
         } as T,
         image: cheesecakeSunlightImg,
       },
@@ -364,9 +364,15 @@ import beanselectionImg from "@/assets/img/beanselection.jpg";
 import meetngatherImg from "@/assets/img/meetngather.jpg";
 import dailyritualImg from "@/assets/img/dailyritual.jpg";
 import lemonCroissantImg from "@/assets/img/Lemon Croissant.jpg";
+import brownSugarCroffleImg from "@/assets/img/Brown Sugar Croffle.png";
+import butterCroissantImg from "@/assets/img/Butter Croissant.png";
+import almondCroissantImg from "@/assets/img/Almond Croissant.png";
+import cheeseCroissantImg from "@/assets/img/Cheese Croissant.png";
+import earlGreyCroissantImg from "@/assets/img/Earl Grey Croissant.png";
 import caesarSaladImg from "@/assets/img/Caesar Salad.jpg";
 import cheesecakeSunlightImg from "@/assets/img/Cheesecake & sunlight.jpg";
 import chocoCrunchyCroissantImg from "@/assets/img/Choco Crunchy Croissant.jpg";
+import pistachioDubaiCroissantImg from "@/assets/img/Pistachio Chocolate Dubai Croissant..jpg";
 
 export const instagram = {
   label: { id: "Ikuti Kami", en: "Follow Us" } as T,

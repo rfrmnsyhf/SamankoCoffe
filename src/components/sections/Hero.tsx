@@ -44,7 +44,7 @@ export default function Hero() {
 
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
           <a
-            href="#menu"
+            href="#signature-coffee"
             className="rounded-full bg-espresso px-8 py-3.5 font-[family-name:var(--font-manrope)] text-sm font-semibold text-cream transition-all hover:bg-crema hover:text-dark-roast"
           >
             {t(hero.cta1)}
